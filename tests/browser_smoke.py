@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import threading
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -58,8 +58,9 @@ def main():
                 saved = json.loads(exported.read_text()); saved['items'][0]['cents'] = 1000
                 saved['items'][0]['reviewed_at'] = '2025-01-01'; exported.write_text(json.dumps(saved))
                 page.locator('#import').set_input_files(exported)
-                assert '$22.80' in page.locator('#comparison-items').inner_text()
-                assert '2025-01-01' in page.locator('#comparison-items').inner_text()
+                imported = page.locator('#comparison-items .compare-card').first
+                expect(imported.locator('.total')).to_have_text('$22.80')
+                expect(imported).to_contain_text('2025-01-01')
                 page.locator('#search').fill(''); page.locator('#type').select_option('whole')
                 assert page.locator('#results .card').count() == len([i for i in catalogue['items'] if i['type'] == 'whole'])
                 page.locator('#results .favorite').first.click(); page.locator('#favorites').check()
