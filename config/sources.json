@@ -138,7 +138,13 @@
             "take out",
             "dine in"
           ],
-          "asset_path_contains": "/wp-content/uploads/"
+          "asset_path_contains": "/wp-content/uploads/",
+          "sections": [
+            {
+              "start": "take out",
+              "end": "copyright"
+            }
+          ]
         },
         {
           "id": "menu-image",

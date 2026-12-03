@@ -50,11 +50,11 @@
       }
     },
     "pleasant-st": {
-      "reviewed_at": "2026-11-25",
+      "reviewed_at": "2026-12-03",
       "resources": {
         "menu-links": {
-          "sha256": "d9975d4586a0648b861cedb351985842f4b628cbe400fd21f058f6434e9cec4c",
-          "definition_sha256": "7c1daeb7f1d974f59fd6a1370942b3eb75aa48698eb6d2f64b435a281293230c"
+          "sha256": "07909f141617539e411f7d1250a88b88d482f79c0237cd45bb40ab5cb38387dc",
+          "definition_sha256": "8876ae482a475db097fa6aa9a04423b1d1150047e7b5f92e4c21bc5a0a095453"
         },
         "menu-image": {
           "sha256": "4c3dafb3b66008a520f63f5edb719e95b7531bc32bdf9356f98f951033e90039",
