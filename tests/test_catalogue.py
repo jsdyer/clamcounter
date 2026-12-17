@@ -12,7 +12,11 @@ DATA = json.loads((Path(__file__).resolve().parents[1] / 'web/data/catalogue.jso
 class CatalogueTests(unittest.TestCase):
     def test_real_menu_evidence_keeps_unknowns(self):
         validate(DATA)
-        market = next(x for x in DATA['items'] if x['restaurant_id'] == 'mic-mac')
+        meal = next(x for x in DATA['items'] if x['id'] == 'mic-mac-clams-chips')
+        self.assertEqual(meal['cents'], 3000)
+        self.assertFalse(meal['tax_included'])
+        self.assertIn('when available', meal['availability'])
+        market = next(x for x in DATA['items'] if x['restaurant_id'] == 'palladium')
         self.assertIsNone(market['cents'])
         tasty = next(x for x in DATA['items'] if x['restaurant_id'] == 'tasty-pizza')
         self.assertEqual(tasty['portion'], 'Two cups of clams')

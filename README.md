@@ -15,7 +15,7 @@ The first manual review covers **9 restaurants and 11 dishes**, observed **2026-
 | Acadian Fish & Chips and Enzo Pizzeria | $27.99 | [Restaurant menu](https://www.acadianenzo.com/menu) |
 | Bluenose II | $24.50; menu being updated | [Restaurant menu](https://bluenoseii.ca/menu/) |
 | Fredie's | $28.99 | [Restaurant menu](https://frediesfantasticfish.ca/menu/) |
-| Mic Mac | Market price; when available | [Restaurant menu](https://micmacbarandgrill.com/menus/food/) |
+| Mic Mac | $30.00 when available (reviewed 2026-12-17) | [Restaurant menu](https://micmacbarandgrill.com/menus/food/) |
 | Palladium | Market price | [Restaurant main menu image](https://palladiumfamily.ca/our-menu/) |
 | Pleasant St. Diner | $33.00; seasonal | [Restaurant menu and image](https://pleasantstdiner.com/wp/menu/) |
 | Sydelle's | $28.95 | [Restaurant menu](https://sydelles.ca/MENU/) |

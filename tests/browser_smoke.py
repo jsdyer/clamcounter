@@ -46,6 +46,8 @@ def main():
                 assert '$34.09' in page.locator('#comparison-items').inner_text()
                 assert 'historical prices preserved' in page.locator('#comparison-note').inner_text()
                 page.locator('#search').fill('Mic Mac'); page.locator('#results .compare').click()
+                assert '$68.40' in page.locator('#comparison-items').inner_text()
+                page.locator('#search').fill('Palladium'); page.locator('#results .compare').click()
                 assert 'Ask for price' in page.locator('#comparison-items').inner_text()
                 page.locator('#custom-name').fill('<img src=x onerror="alert(1)">')
                 page.locator('#custom-price').fill('12.34'); page.locator('#custom-portion').fill('My phone quote, portion unknown')

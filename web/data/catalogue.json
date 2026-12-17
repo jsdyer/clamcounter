@@ -63,7 +63,7 @@
       "source_parent_url": null,
       "evidence_url": null,
       "source_id": "mic-mac",
-      "reviewed_at": "2026-11-25",
+      "reviewed_at": "2026-12-17",
       "source_published_at": null,
       "channel": "Restaurant food menu",
       "week": [
@@ -98,7 +98,7 @@
       ],
       "hours_source": "https://micmacbarandgrill.com/contact-us/",
       "hours_kind": "Published restaurant hours; kitchen/pickup cutoff unverified",
-      "notes": "Market price must be confirmed with the restaurant."
+      "notes": "Confirm availability before ordering."
     },
     {
       "id": "fredies",
@@ -414,7 +414,7 @@
       "name": "Clams & Chips",
       "type": "whole",
       "dish": "meal",
-      "cents": null,
+      "cents": 3000,
       "portion": "Not stated",
       "includes": [
         "Hand-cut fries",
@@ -423,7 +423,7 @@
       ],
       "availability": "Only when available.",
       "tax_included": false,
-      "price_note": "Market price · taxes excluded",
+      "price_note": "Menu price · taxes excluded",
       "notes": ""
     },
     {

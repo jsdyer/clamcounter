@@ -19,10 +19,10 @@
       }
     },
     "mic-mac": {
-      "reviewed_at": "2026-11-25",
+      "reviewed_at": "2026-12-17",
       "resources": {
         "menu": {
-          "sha256": "7fa62649e7048ac1a7a68006e160af8fa8829acc2c590023235bba411cef985d",
+          "sha256": "c959ae7516abc3c465d38d9cde44e18f8af608765ba5cdfdcf4233040fcbc1c0",
           "definition_sha256": "ee7012211092d1b45f9737248aded2a324de9c7f35f06613978321a21f122c53"
         },
         "hours": {

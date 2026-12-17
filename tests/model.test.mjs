@@ -14,7 +14,7 @@ test('market price remains unknown through sorting and totals',()=>{
  assert.deepEqual(quote(null,20,true),{subtotal:null,hst:null,total:null});
  const sorted=filterRows(items,{sort:'price'});assert.equal(sorted.at(-1).cents,null);
  assert.ok(filterRows(items,{priced:true}).every(i=>i.cents!==null));
- assert.equal(filterRows(items,{q:'Mic Mac'})[0].cents,null);
+ assert.equal(filterRows(items,{q:'Palladium'})[0].cents,null);
 });
 test('hours include previous-day overnight windows and exclude exact closing',()=>{
  const week=[[660,1500],[],null,[],[],[660,1560],[660,1560]];
@@ -41,7 +41,7 @@ test('coverage and filters expand beyond the starter collection without inferenc
  assert.ok(items.every(i=>i.channel));
 });
 test('saved observations retain their own prices, dates and unknown values',()=>{
- const original={schema:'clamcounter.comparison.v1',saved_at:'2026-11-25T02:00:00Z',qty:2,tax:true,items:[{...items[0],cents:1234,reviewed_at:'2026-01-01'},items.find(i=>i.cents===null&&i.id!==items[0].id)]};
+ const original={schema:'clamcounter.comparison.v1',saved_at:'2026-11-25T02:00:00Z',qty:2,tax:true,items:[{...items[0],cents:1234,reviewed_at:'2026-01-01'},{...items[1],cents:null,reviewed_at:'2026-11-25'}]};
  const saved=validateSaved(original);assert.equal(saved.items[0].cents,1234);assert.equal(saved.items[0].reviewed_at,'2026-01-01');assert.equal(saved.items[1].cents,null);assert.equal(saved.items[0].week,null);assert.equal(saved.items[0].origin,'saved');
  assert.throws(()=>validateSaved({...original,items:Array(9).fill(items[0])}));
  assert.throws(()=>validateSaved({...original,qty:0}));
