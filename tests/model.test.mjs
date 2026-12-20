@@ -61,3 +61,9 @@ test('source failures and changes cannot be counted as a clean monitor',()=>{
  assert.deepEqual(monitorSummary({sources:[{state:'unchanged'}]}),{ok:0,changed:0,failed:1});
  assert.throws(()=>monitorSummary({sources:[]}));
 });
+
+test('shortlist gap is calculated on order totals and excludes missing quotes', async () => {
+ const {orderDifference} = await import('../web/model.mjs');
+ assert.deepEqual(orderDifference([{cents:1495},{cents:null},{cents:3000}],2,true),{count:2,gap:3431});
+ assert.equal(orderDifference([{cents:null},{cents:3000}],1,false).gap,null);
+});

@@ -81,3 +81,12 @@ The monitor uses ordinary public HTTP requests, source-specific user agents wher
 Searches, imported files, favourites and personal quotes stay in the browser. The app stores favourites only when selected and comparisons only when Save is selected. Its storage keys are `coolcode:clamcounter:favorites` and `coolcode:clamcounter:comparison`. Forget saved data clears those keys; export files remain under your control. Imports are size-limited and schema-validated, text is rendered without HTML interpretation, and CSV exports protect formula-like labels. No visitor input is sent to restaurant sites or embedded in analytics. CoolCode's shared script records aggregate visits.
 
 The collection intentionally excludes prices that could only be found in stale search snippets, inaccessible dynamic menus or third-party directories. It does not rank food quality, estimate current queues, compare incompatible weights, or claim exhaustive regional coverage.
+
+## Shortlisting dishes
+
+Use Halifax now to refresh the local pickup time. Within listed hours only
+keeps entries whose published hours include the selected day and time. Missing
+hours stay out of that filtered list. Confirm kitchen hours and stock directly.
+The comparison shows the difference between the highest and lowest priced
+orders using the selected quantity and tax option. It excludes unpriced dishes
+and does not adjust for portion sizes. Saved comparisons use the original format.

@@ -30,3 +30,8 @@ export function validateSaved(data){
 }
 function csvCell(v){let s=String(v??'');if(/^(?:\s*[=+@\-]|[\t\r\n])/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
 export function comparisonCSV(items,qty,tax){const r=[['Restaurant','Dish','Clam type','Portion description','Included','Quantity','Listed unit CAD','Subtotal CAD','Estimated HST CAD','Total CAD','Price reviewed','Menu source','Record origin']];for(const i of items){const q=quote(i.cents,qty,tax);r.push([i.restaurant,i.name,types[i.type],i.portion,i.includes.join('; '),qty,i.cents===null?'':(i.cents/100).toFixed(2),q.subtotal===null?'':(q.subtotal/100).toFixed(2),q.hst===null?'':(q.hst/100).toFixed(2),q.total===null?'':(q.total/100).toFixed(2),i.reviewed_at,i.menu_url,i.origin]);}return r.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n';}
+
+export function orderDifference(items, qty, tax) {
+  const totals = items.map(i => quote(i.cents, qty, tax).total).filter(Number.isFinite);
+  return {count:totals.length, gap:totals.length < 2 ? null : Math.max(...totals) - Math.min(...totals)};
+}

@@ -31,6 +31,13 @@ def main():
                 page.locator('#results .card').first.wait_for()
                 catalogue = json.loads((ROOT / 'web/data/catalogue.json').read_text())
                 assert page.locator('#results .card').count() == len(catalogue['items'])
+                page.locator('#pickup-date').fill('2026-12-17')
+                page.locator('#pickup-time').fill('12:10')
+                page.locator('#listed').check()
+                assert page.locator('#results .card:not(:has(.hours.listed))').count() == 0
+                page.locator('#now').click()
+                page.locator('#reset').click()
+                assert not page.locator('#listed').is_checked()
                 page.locator('#search').fill('Tasty')
                 assert page.locator('#results .card').count() == 1
                 assert 'Two cups' in page.locator('#results').inner_text()
@@ -46,6 +53,8 @@ def main():
                 assert '$34.09' in page.locator('#comparison-items').inner_text()
                 assert 'historical prices preserved' in page.locator('#comparison-note').inner_text()
                 page.locator('#search').fill('Mic Mac'); page.locator('#results .compare').click()
+                expect(page.locator('#spread')).to_contain_text('$34.31')
+                expect(page.locator('#chosen')).to_have_text('2')
                 assert '$68.40' in page.locator('#comparison-items').inner_text()
                 page.locator('#search').fill('Palladium'); page.locator('#results .compare').click()
                 assert 'Ask for price' in page.locator('#comparison-items').inner_text()
