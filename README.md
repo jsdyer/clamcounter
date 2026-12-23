@@ -64,7 +64,7 @@ Areas, dish counts, filters and comparison data derive from the collection. Test
 
 ## Source-change monitoring
 
-The scheduled Pages workflow has a weekly source check and manual dispatch. A separate allowlisted schedule guard mitigates GitHub's scheduled-workflow inactivity disablement. The independent Linux watchdog should monitor this repository's Pages collector and `https://coolcode.ca/clamcounter/data/status.json`, using **`checked_at`** with a 15-day allowance for the weekly check. `reviewed_at` belongs to the manual menu review and must never be used to imply automatic price updates. No secret or API registration is required.
+The scheduled Pages workflow has a weekly source check and manual dispatch. A separate allowlisted schedule guard mitigates GitHub's scheduled-workflow inactivity disablement. The VPS watchdog monitors this repository’s Pages collector and checks **`checked_at`** in [the published status](https://coolcode.ca/clamcounter/data/status.json) with a 15-day allowance for the weekly check. `reviewed_at` belongs to the manual menu review and must never be used to imply automatic price updates. No secret or API registration is required.
 
 ```sh
 python3 scripts/watch_sources.py
